@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: industrial-hmi-mysql
+    environment:
+      MYSQL_DATABASE: industrial_hmi
+      MYSQL_USER: ${HMI_DB_USER:?set HMI_DB_USER}
+      MYSQL_PASSWORD: ${HMI_DB_PASSWORD:?set HMI_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${HMI_DB_ROOT_PASSWORD:?set HMI_DB_ROOT_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - industrial-hmi-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${HMI_DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  industrial-hmi-mysql:

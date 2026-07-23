@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial HMI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Industrial HMI</p>
+      <h1>CS879 / CS880 / CS881</h1>
+    </div>
+    <div class="header-metrics">
+      <span id="socketState" class="connection-pill">Connecting</span>
+      <span id="clock" class="timestamp">--:--:--</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="machineGrid" class="machine-grid" aria-live="polite"></section>
+
+    <section class="history-shell">
+      <div class="history-heading">
+        <div>
+          <p class="eyebrow">Readings</p>
+          <h2 id="historyTitle">Latest Samples</h2>
+        </div>
+        <div id="machineTabs" class="machine-tabs" role="tablist"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Machine</th>
+              <th>Run</th>
+              <th>Alarm 1</th>
+              <th>Alarm 2</th>
+              <th>Total</th>
+              <th>Daily</th>
+              <th>Velocity</th>
+              <th>Temp</th>
+            </tr>
+          </thead>
+          <tbody id="historyRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: Industrial HMI
+  datasource:
+    url: ${HMI_DB_URL:jdbc:h2:file:./data/industrial-hmi;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE}
+    username: ${HMI_DB_USER:sa}
+    password: ${HMI_DB_PASSWORD:}
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Industrial HMI
+    description: Browser-based remake of the JavaFX industrial HMI prototype
+
+hmi:
+  poll-interval: 1s
+  zone-id: UTC
+  modbus:
+    host: ${HMI_MODBUS_HOST:127.0.0.1}
+    response-timeout: 1s
+    reconnect-delay: 2s
+    maximum-reconnect-delay: 30s
+  machines:
+    - id: CS879
+      port: ${HMI_CS879_PORT:1502}
+      unit-id: 1
+      holding-register-address: 1
+      holding-register-count: 3
+      coil-address: 3
+      coil-count: 3
+      value-scale: 1000
+    - id: CS880
+      port: ${HMI_CS880_PORT:1503}
+      unit-id: 1
+      holding-register-address: 1
+      holding-register-count: 3
+      coil-address: 3
+      coil-count: 3
+      value-scale: 1000
+    - id: CS881
+      port: ${HMI_CS881_PORT:1504}
+      unit-id: 1
+      holding-register-address: 1
+      holding-register-count: 3
+      coil-address: 3
+      coil-count: 3
+      value-scale: 1000
